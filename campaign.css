@@ -1,0 +1,550 @@
+.stage {
+  background: radial-gradient(ellipse at 70% 25%, #49362a 0%, #201c18 38%, #0e0c0c 73%);
+}
+.stage::before, .edge-stone, .detail-frame, .aura, .side-quote,
+.bay-light, .bay-n, .gallery-intro .eyebrow, .gallery-intro p,
+.gallery-intro > button, .tiny-vertical { display: none; }
+.stage::after, .glb-live .stage::after, .glb-live .stage:not([data-state="gallery"])::after {
+  z-index: 2;
+  background: linear-gradient(to bottom, #0c0909b8, transparent 19%, transparent 48%, #0b090a 92%);
+}
+.studio-film {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  object-position: center; z-index: 0; pointer-events: none;
+  opacity: .78; filter: brightness(.79) saturate(.84);
+  transition: transform 1.25s cubic-bezier(.18,.7,.3,1), filter .7s;
+}
+.stage[data-state="galet"] .studio-film { transform: scale(1.14); filter: brightness(.72) saturate(.84); }
+.stage[data-state="rose"] .studio-film { transform: scale(1.19) translateX(2%); filter: brightness(.70) saturate(.76); }
+.nav { padding-top: max(22px, env(safe-area-inset-top)); }
+.nav-center { top: auto; }
+.nav-center button { min-height: 34px; }
+.gallery, .stage:not([data-state="gallery"]) .gallery { background: none; filter: none; }
+.gallery-bay, .gallery-bay.galet, .glb-live .gallery-bay, .glb-live .gallery-bay.galet {
+  width: 29%; height: 48%; top: 24%; transform: translate(-50%,-50%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 13px; padding: 0; border: 0; background: transparent; box-shadow: none;
+}
+.gallery-bay.rose, .glb-live .gallery-bay.rose { left: 34%; top: 38%; }
+.gallery-bay.galet, .glb-live .gallery-bay.galet { left: 63%; top: 46%; }
+.gallery-bay img, .gallery-bay.galet img, .gallery-bay:hover img, .gallery-bay:focus-visible img {
+  transform: none; width: 75%; max-width: 250px; max-height: 87%; object-fit: contain;
+}
+.gallery-bay.rose img { width: 64%; }
+.gallery-bay .bay-caption, .glb-live .gallery-bay .bay-caption {
+  position: absolute; bottom: -7%; font-size: 10px; letter-spacing: .15em;
+}
+.gallery-bay .image-plinth {
+  position: absolute; top: 81%; width: 78%; height: 16%; border-radius: 50%;
+  background: linear-gradient(180deg,#61534b,#302823 56%,#171415 91%);
+  box-shadow: 0 18px 24px #0504059c, inset 0 1px #9c8070;
+}
+.glb-live .gallery-bay .image-plinth { display: none; }
+.glb-live .stage { background-image: radial-gradient(ellipse at 70% 25%, #49362a 0%, #201c18 38%, #0e0c0c 73%); }
+.gallery-intro, .glb-live .gallery-intro {
+  left: 5%; right: 5%; top: auto; bottom: max(12%, 79px); max-width: none; text-align: center;
+}
+.gallery-intro h1, .glb-live .gallery-intro h1 {
+  font-size: clamp(47px, 7.6vw, 105px); margin: 0; line-height: .98;
+}
+.product-drag { display: none; }
+.glb-live .stage:not([data-state="gallery"]) .product-drag {
+  display: block; position: absolute; z-index: 5; top: 13%;
+  left: 18%; width: 64%; height: 38%; cursor: grab; touch-action: pan-y;
+}
+.product-drag:active { cursor: grabbing !important; }
+.stage[data-detail-open] .detail-panel {
+  bottom: max(72px, 9.5svh);
+}
+.stage:not([data-state="gallery"]) .hero-product { top: 12%; bottom: 46%; }
+.hero-product img, .hero-product.galet img { width: 75%; height: 85%; }
+#detail .drag-note { display: none; }
+.glb-live #detail .drag-note {
+  display: block; margin: 0 auto 13px; padding: 5px 8px; border: 0; background: none; letter-spacing: .17em;
+  text-transform: uppercase; color: #cabbaf; font-size: 8px;
+}
+.viewer-window, .viewer-window.galet {
+  background: radial-gradient(ellipse at 55% 28%, #534737, #171413 60%, #0b090a);
+}
+@media (max-width: 660px) {
+  .nav { padding-inline: 17px; }
+  .nav-center { top: 62px; }
+  .gallery-bay, .gallery-bay.galet, .glb-live .gallery-bay, .glb-live .gallery-bay.galet {
+    width: 43%; height: 36%;
+  }
+  .gallery-bay.rose, .glb-live .gallery-bay.rose { left: 27%; top: 41%; }
+  .gallery-bay.galet, .glb-live .gallery-bay.galet { left: 66%; top: 48%; }
+  .gallery-bay .bay-caption, .glb-live .gallery-bay .bay-caption { bottom: -7%; font-size: 8px; }
+  .gallery-intro h1, .glb-live .gallery-intro h1 { font-size: clamp(45px, 12vw, 74px); }
+  .studio-film { width: 135%; left: -17.5%; object-fit: fill; }
+  .stage[data-detail-open] .detail-panel { bottom: max(77px, 10svh); }
+  .stage:not([data-state="gallery"]) .hero-product { top: 16%; bottom: 48%; }
+  .glb-live .stage:not([data-state="gallery"]) .product-drag { left: 13%; width: 74%; top: 16%; height: 39%; }
+  .viewer-head h2 { font-size: 39px; }
+  .viewer-head { top: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-film { display: none; }
+  .stage, .glb-live .stage { background-image: url("stone-showroom-desktop.jpg"); background-size: cover; }
+}
+
+@media (max-width: 660px) and (max-height: 690px) {
+  .glb-live .stage[data-detail-open] .detail-panel { bottom: max(58px, 8svh); }
+  .detail-panel h2 { font-size: clamp(34px, 10vw, 49px); }
+  .glb-live #detail .drag-note { margin-bottom: 8px; }
+}
+
+.experience { height: 460vh; }
+.stage[data-state="bleu"] { --accent: #9cb9ff; }
+.stage[data-state="bleu"] .studio-film {
+  transform: scale(1.19) translateX(-2%); filter: brightness(.79) saturate(.63);
+}
+.stage[data-state="galet"] .studio-film, .stage[data-state="rose"] .studio-film {
+  filter: brightness(.81) saturate(.59);
+}
+.studio-film { opacity: .88; filter: brightness(.86) saturate(.59); }
+.gallery-bay.rose, .glb-live .gallery-bay.rose { left: 28%; top: 39%; }
+.gallery-bay.galet, .glb-live .gallery-bay.galet { left: 50%; top: 51%; }
+.gallery-bay.bleu, .glb-live .gallery-bay.bleu { left: 71%; top: 42%; }
+.gallery-bay.bleu img { width: 53%; }
+.gallery-bay.galet { z-index: 1; }
+.gallery-bay .bay-caption, .glb-live .gallery-bay .bay-caption { bottom: -8%; }
+.viewer-window.bleu { background: radial-gradient(ellipse at 50% 32%, #1d315d, #111421 59%, #080b12); }
+.progresstrack span { width: 17px; }
+@media (max-width: 660px) {
+  .gallery-bay, .gallery-bay.galet, .glb-live .gallery-bay, .glb-live .gallery-bay.galet {
+    width: 31%; height: 33%;
+  }
+  .gallery-bay.rose, .glb-live .gallery-bay.rose { left: 18%; top: 42%; }
+  .gallery-bay.galet, .glb-live .gallery-bay.galet { left: 50%; top: 53%; }
+  .gallery-bay.bleu, .glb-live .gallery-bay.bleu { left: 81%; top: 40%; }
+  .gallery-bay .bay-caption, .glb-live .gallery-bay .bay-caption { font-size: 8px; letter-spacing: .08em; }
+  .gallery-bay.bleu img { width: 75%; }
+  .progresstrack span { width: 10px; }
+  .studio-film { width: 120%; left: -10%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage, .glb-live .stage { background-image: url("stone-showroom-desktop.jpg"); }
+}
+
+/* Side Rays sits above the studio film and behind the transparent 3D canvas. */
+.studio-rays {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  opacity: .88;
+}
+.stage[data-state]:not([data-state="gallery"]) .studio-rays { opacity: .92; }
+.stage[data-state]:not([data-state="gallery"])::after {
+  background: linear-gradient(180deg,#0b0909a6,transparent 17%,transparent 54%,#0b090a 97%);
+}
+@media (min-width: 661px) {
+  .stage[data-detail-open] .detail-panel {
+    bottom: max(57px, 6.2svh);
+    width: min(85%, 550px);
+  }
+  .stage[data-detail-open] .detail-panel h2 {
+    font-size: clamp(36px, 4.8vw, 65px);
+    margin-bottom: 8px;
+  }
+  .stage[data-detail-open] .detail-panel .catalogue { margin-bottom: 5px; }
+  .stage[data-detail-open] .detail-panel .notes { margin-top: 6px; }
+  .stage[data-detail-open] .detail-panel .price { margin: 6px 0; }
+  .stage[data-detail-open] .detail-panel .details-sub { margin-top: 6px; }
+  .stage:not([data-state="gallery"]) #spinBottle { margin-bottom: 4px; }
+  .stage:not([data-state="gallery"]) .stage-footer { bottom: 12px; }
+  .viewer-caption { left: auto; right: 33px; bottom: 22px; }
+  .viewer-close { top: auto; bottom: 51px; }
+}
+@media (min-width: 661px) and (max-height: 740px) {
+  .stage[data-detail-open] .detail-panel .notes { display: none; }
+  .stage[data-detail-open] .detail-panel { bottom: 49px; }
+  .stage[data-detail-open] .detail-panel h2 { font-size: clamp(33px, 4.2vw, 50px); }
+}
+
+/* The black studio plate sits above the water horizon. */
+.experience { height: 540vh; }
+.stage, .glb-live .stage { background: #000; }
+.stage[data-state] .studio-film {
+  filter: brightness(.38) saturate(.85);
+  opacity: .59;
+  mask-image: linear-gradient(#000 0%, #000 39%, #0000 76%);
+}
+.stage[data-state]:not([data-state="gallery"]) .studio-film { filter: brightness(.43) saturate(.94); }
+.stage[data-state="ambre"] { --accent: #ffc068; }
+.stage[data-state="ambre"] .studio-film { transform: scale(1.15); }
+.stage[data-state="gallery"] .studio-rays { opacity: .71; }
+.gallery-bay.ambre, .glb-live .gallery-bay.ambre { left: 54%; top: 26%; width: 23%; height: 31%; }
+.gallery-bay.ambre img { width: 60%; }
+.glb-live .stage[data-state="gallery"] .gallery-intro { bottom: max(8.5%, 57px); }
+.glb-live .stage[data-state="gallery"] .gallery-intro h1 {
+  font-size: clamp(38px, 5.9vw, 87px);
+  text-shadow: 0 2px 24px #000;
+}
+.scene-nav .progresstrack { gap: 2px; align-items: center; }
+.scene-nav .progresstrack button {
+  width: 24px; height: 37px; background: none; border: 0; border-radius: 4px; backdrop-filter: none;
+}
+.progresstrack button::before { content: ""; width: 15px; height: 2px; background: #666; }
+.progresstrack button[aria-pressed="true"]::before { background: var(--accent, #fff); }
+.viewer-window.ambre { background: radial-gradient(ellipse at 48% 32%,#352717,#08070b 62%); }
+@media (max-width: 660px) {
+  .gallery-bay.ambre, .glb-live .gallery-bay.ambre { left: 50%; top: 27%; width: 30%; height: 23%; }
+  .gallery-bay.ambre img { width: 73%; }
+  .gallery-bay.rose { top: 42%; }
+  .gallery-bay.bleu { top: 41%; }
+  .gallery-bay.galet { top: 52%; }
+  .scene-nav .progresstrack button { width: 16px; }
+  .scene-nav .progresstrack button::before { width: 9px; }
+  .scene-nav { gap: 6px; }
+}
+
+/* The selected fragrance has one clear block of details. */
+.stage[data-detail-open] .detail-panel {
+  width: min(90%, 640px);
+  max-width: 640px;
+  bottom: max(66px, 8.5svh);
+}
+.stage[data-detail-open] .detail-panel h2 {
+  font-size: clamp(37px, 7.5vw, 86px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  margin: 0 0 8px;
+}
+.detail-panel .scent-desc {
+  max-width: none;
+  margin: 0 auto 11px;
+  font-size: clamp(14px, 1.6vw, 19px);
+  color: #eee5da;
+}
+.detail-panel .detail-price {
+  display: inline-flex; align-items: center; gap: 12px;
+  min-height: 43px; margin: 0; padding: 0 16px;
+  color: #fdf6ec; background: #171619d9; border: 1px solid #ffffff38;
+  border-radius: 100px; font: 500 clamp(15px, 1.9vw, 20px)/1 sans-serif;
+}
+.detail-price:hover { background: #312b2e; }
+.detail-price span:last-child { color: #e3ceac; font-size: 16px; }
+.detail-inspect {
+  position: absolute; right: clamp(16px, 4vw, 60px); top: max(98px, 13svh);
+  z-index: 5; min-width: 44px; min-height: 44px;
+}
+.stage[data-state="gallery"] .detail-inspect { visibility: hidden; }
+.glb-live .stage:not([data-state="gallery"]) .product-drag { top: 11%; height: 50%; }
+@media (max-width: 660px) {
+  .stage[data-detail-open] .detail-panel {
+    bottom: max(69px, 10svh); width: 92%;
+  }
+  .stage[data-detail-open] .detail-panel h2 {
+    font-size: clamp(36px, 9.4vw, 61px);
+  }
+  .detail-inspect { top: max(108px, 16svh); }
+  .glb-live .stage:not([data-state="gallery"]) .product-drag { top: 16%; height: 44%; }
+}
+@media (max-height: 610px) {
+  .stage[data-detail-open] .detail-panel { bottom: 51px; }
+  .stage[data-detail-open] .detail-panel h2 {
+    font-size: clamp(33px, 7vw, 54px);
+  }
+}
+
+/* ARCHITECTURAL RECESSED-WALL SHOWROOM · all four niches are rendered as geometry. */
+.glb-live .studio-film{opacity:.035;filter:brightness(.25)}
+.glb-live .studio-rays{opacity:.23}
+.glb-live .stage,.stage{background:radial-gradient(ellipse at 50% 65%,#1b2125 0%,#080b0e 67%,#030405 100%)}
+.glb-live .gallery-intro{top:clamp(105px,12vh,150px);bottom:auto;pointer-events:none}
+.glb-live .gallery-intro h1{font:normal clamp(23px,3.5vw,50px) Italiana,Georgia,serif;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 3px 16px #000}
+.glb-live .gallery-bay,.glb-live .gallery-bay.galet,.glb-live .gallery-bay.rose,.glb-live .gallery-bay.bleu,.glb-live .gallery-bay.ambre{
+  border:0;box-shadow:none;background:transparent;transform:translate(-50%,-50%);padding:0;
+  display:block;overflow:visible;cursor:zoom-in;min-width:0;min-height:0;
+}
+.glb-live .gallery-bay:hover,.glb-live .gallery-bay:focus-visible{outline:1px solid rgba(240,230,215,.35);outline-offset:5px}
+.glb-live .gallery-bay .bay-caption{display:block;font-size:clamp(8px,.80vw,11px);text-transform:uppercase;letter-spacing:.16em;color:#f0e6dc;
+  bottom:-21px;text-shadow:0 2px 7px #000,0 1px 18px #000;pointer-events:none}
+.glb-live .stage::after{background:linear-gradient(180deg,rgba(0,0,0,.51),transparent 14%,transparent 75%,rgba(0,0,0,.61))}
+.glb-live .stage:not([data-state="gallery"])::after{background:linear-gradient(0deg,rgba(0,0,0,.95),rgba(0,0,0,.80) 18%,transparent 42%),linear-gradient(180deg,rgba(0,0,0,.55),transparent 15%)}
+.stage[data-detail-open] .detail-panel,.glb-live .stage[data-detail-open] .detail-panel{bottom:max(55px,7svh)}
+.glb-live .stage[data-detail-open] .detail-panel h2{text-transform:uppercase;letter-spacing:.055em}
+.glb-live .stage[data-detail-open] .detail-panel .scent-desc{display:block;text-transform:uppercase;letter-spacing:.11em;font-size:10px;line-height:1.6}
+.glb-live .gallery-bay::before{display:none}
+@media(max-width:660px){
+ .glb-live .gallery-intro{top:118px;bottom:auto;left:8%;right:8%}
+ .glb-live .gallery-intro h1{font-size:clamp(23px,6vw,36px);letter-spacing:.12em}
+ .glb-live .gallery-bay .bay-caption{font-size:7px;letter-spacing:.09em;bottom:-17px}
+ .glb-live .stage[data-detail-open] .detail-panel{bottom:max(64px,10svh);width:92%}
+ .glb-live .stage[data-detail-open] .detail-panel h2{font-size:clamp(31px,8.6vw,48px);margin-bottom:3px}
+ .glb-live .stage[data-detail-open] .detail-panel .scent-desc{font-size:8px;letter-spacing:.06em;margin:0 auto 6px}
+ .glb-live .stage:not([data-state="gallery"]) .product-drag{top:13%;height:47%;left:3%;width:94%}
+}
+
+/* BASALT REFERENCE REBUILD — dark broken rock, one top-down lamp per aperture. */
+html.glb-live .studio-film,html.glb-live .studio-rays {display:none!important}
+html.glb-live .stage{background:#030404!important}
+html.glb-live .stage::after{background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 18%,transparent 72%,rgba(0,0,0,.27))!important}
+html.glb-live .stage:not([data-state="gallery"])::after{
+ background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 15%,transparent 58%,rgba(0,0,0,.88) 88%)!important
+}
+html.glb-live .gallery-intro{left:3%!important;right:auto!important;top:auto!important;bottom:10%!important;text-align:left;max-width:270px!important}
+html.glb-live .gallery-intro h1{font-family:Italiana,Georgia,serif!important;font-size:clamp(28px,3.2vw,48px)!important;letter-spacing:-.015em!important;text-transform:none!important}
+html.glb-live .gallery-bay{background:transparent!important;box-shadow:none!important;border:0!important;outline-offset:6px!important}
+html.glb-live .gallery-bay .bay-caption{font-size:9px!important;letter-spacing:.095em!important;bottom:-18px!important;max-width:150px}
+html.glb-live .stage[data-detail-open] .detail-panel{bottom:max(34px,5svh)!important}
+html.glb-live .stage[data-detail-open] .detail-panel h2{font-weight:400!important;font-family:Italiana,Georgia,serif!important;text-transform:none!important;letter-spacing:.005em!important;font-size:clamp(36px,4vw,65px)!important}
+@media(max-width:660px){
+ html.glb-live .gallery-intro{left:6%!important;bottom:9%!important;max-width:85%!important}
+ html.glb-live .gallery-intro h1{font-size:clamp(28px,7vw,42px)!important}
+ html.glb-live .stage[data-detail-open] .detail-panel{bottom:max(54px,8svh)!important}
+ html.glb-live .stage[data-detail-open] .detail-panel h2{font-size:clamp(37px,9vw,53px)!important}
+}
+
+body::before {display:none}
+
+/* Generated stone backgrounds support the same four selectable products without WebGL. */
+html:not(.glb-live) .studio-film,
+html:not(.glb-live) .studio-rays {display:none}
+html:not(.glb-live) .stage {
+  --niche-x:14.5%;
+  --niche-y:6%;
+  background:#030405 url('stone-showroom-desktop.jpg') center / 100% 100% no-repeat!important;
+}
+html:not(.glb-live) .stage[data-state="rose"] {--niche-x:38.5%}
+html:not(.glb-live) .stage[data-state="bleu"] {--niche-x:62%}
+html:not(.glb-live) .stage[data-state="ambre"] {--niche-x:86%}
+html:not(.glb-live) .stage:not([data-state="gallery"]) {
+  background-size:400% 100%!important;
+  background-position-x:calc((var(--niche-x) * 4 - 50%) / 3)!important;
+}
+html:not(.glb-live) .edge-stone,
+html:not(.glb-live) .detail-frame,
+html:not(.glb-live) .aura,
+html:not(.glb-live) .side-quote {display:none}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery {
+  position:absolute;inset:0;display:block;background:transparent;
+}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay {
+  --bottle-left:14.5%;
+  position:absolute;left:var(--bottle-left);top:36%;width:19%;height:65%;
+  transform:translate(-50%,-50%);display:flex;align-items:flex-end;justify-content:center;
+  background:none;border:0;box-shadow:none;
+}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay.rose {--bottle-left:38.5%}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay.bleu {--bottle-left:62%}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay.ambre {--bottle-left:86%}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay::before,
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay::after,
+html:not(.glb-live) .gallery-bay .image-plinth {display:none}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay img {
+  display:block;position:absolute;bottom:0;left:50%;height:65%;width:88%;max-height:none;
+  max-width:none;object-fit:contain;object-position:center bottom;transform:translateX(-50%);
+  filter:saturate(1.32) contrast(1.06) drop-shadow(0 8px 12px #0009);
+}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay .bay-caption {
+  display:block;bottom:-25px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-size:9px;letter-spacing:.10em;
+}
+html:not(.glb-live) .stage:not([data-state="gallery"]) .hero-product {
+  display:flex;inset:19% 12% 31%;width:auto;height:auto;transform:none;
+}
+html:not(.glb-live) .stage:not([data-state="gallery"]) .hero-product img {
+  width:100%;height:100%;max-width:380px;object-fit:contain;
+  filter:saturate(1.32) contrast(1.06) drop-shadow(0 14px 20px #0009);
+}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-intro {
+  left:4%;right:auto;top:auto;bottom:9%;max-width:340px;text-align:left;
+}
+html:not(.glb-live) .gallery-intro h1 {
+  font:normal clamp(25px,3.2vw,49px)/1 Italiana,Georgia,serif;
+  text-transform:none;letter-spacing:-.015em;text-shadow:0 3px 15px #000;
+}
+html:not(.glb-live) .gallery-intro p,
+html:not(.glb-live) .gallery-intro > button {display:none}
+html:not(.glb-live) .stage[data-detail-open] .detail-panel {
+  left:50%;top:auto;bottom:max(56px,8svh);width:92%;max-width:600px;
+  transform:translateX(-50%);text-align:center;
+}
+html:not(.glb-live) .detail-panel h2 {
+  font:normal clamp(32px,4.3vw,60px)/1 Italiana,Georgia,serif;
+  text-transform:none;letter-spacing:0;
+}
+html:not(.glb-live) .detail-panel .scent-desc {max-width:none;margin:5px 0 12px}
+html:not(.glb-live) .detail-panel .catalogue,
+html:not(.glb-live) .detail-panel .notes,
+html:not(.glb-live) .detail-panel .details-sub {display:none}
+html:not(.glb-live) .detail-panel .product-actions {justify-content:center}
+@media(max-width:679px) {
+  html:not(.glb-live) .stage {
+    background-image:url('stone-showroom-mobile.jpg')!important;
+    --niche-x:28%;
+  }
+  html:not(.glb-live) .stage[data-state="rose"] {--niche-x:72%}
+  html:not(.glb-live) .stage[data-state="bleu"] {--niche-x:28%;--niche-y:76%}
+  html:not(.glb-live) .stage[data-state="ambre"] {--niche-x:72%;--niche-y:76%}
+  html:not(.glb-live) .stage:not([data-state="gallery"]) {
+    background-size:200% 200%!important;
+    background-position:calc(var(--niche-x) * 2 - 50%) var(--niche-y)!important;
+  }
+  html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay {
+    --bottle-left:28%;left:var(--bottle-left);top:23.2%;height:31%;width:34%;
+  }
+  html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay.rose {--bottle-left:72%}
+  html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay.bleu {--bottle-left:28%;top:57.8%}
+  html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay.ambre {--bottle-left:72%;top:57.8%}
+  html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay img {height:72%;width:95%}
+  html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay .bay-caption {bottom:-18px;font-size:7px}
+  html:not(.glb-live) .stage[data-state="gallery"] .gallery-intro {left:5%;bottom:10%;max-width:88%}
+  html:not(.glb-live) .gallery-intro h1 {font-size:clamp(26px,7vw,40px)}
+  html:not(.glb-live) .stage:not([data-state="gallery"]) .hero-product {inset:19% 14% 35%}
+  html:not(.glb-live) .stage[data-detail-open] .detail-panel {bottom:max(62px,9svh)}
+}
+
+/* Direct manipulation stays inside the selected stone recess. */
+.glb-live .gallery-bay:hover,
+.glb-live .gallery-bay:focus-visible,
+.gallery-bay:focus {outline:none!important;box-shadow:none!important}
+.gallery-bay {-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.gallery-bay:focus-visible .bay-caption {text-decoration:underline;text-underline-offset:5px}
+html.glb-live .stage:not([data-state="gallery"]) .product-drag {
+  touch-action:none!important;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;pointer-events:auto;
+  top:var(--drag-top,45%)!important;left:var(--drag-left,50%)!important;
+  width:var(--drag-width,70%)!important;height:var(--drag-height,45%)!important;
+  transform:translate(-50%,-50%);
+}
+html.glb-live .stage::after {
+  background:linear-gradient(180deg,#0006,transparent 16%,transparent 82%,#0006)!important;
+}
+html.glb-live .stage:not([data-state="gallery"])::after {
+  background:linear-gradient(180deg,#0006,transparent 14%,transparent 65%,#000b 96%)!important;
+}
+
+/* Collection names share the detail view's serif typography and sit on the stone ledges. */
+html.glb-live .gallery-bay .bay-caption {
+  font-family:Italiana,Georgia,serif!important;
+  font-size:clamp(20px,2.2vw,28px)!important;
+  font-weight:400;line-height:1.05;letter-spacing:0!important;text-transform:none!important;
+  left:var(--caption-left,50%)!important;top:var(--caption-top,100%)!important;
+  bottom:auto!important;max-width:none!important;white-space:nowrap;
+  transform:translate(-50%,-50%);text-shadow:0 2px 7px #000;
+}
+html.glb-live .gallery, html.glb-live .gallery-bay {filter:none!important}
+@media(max-width:679px) {
+  html.glb-live .gallery-bay .bay-caption {font-size:clamp(20px,5.3vw,24px)!important}
+  html.glb-live .gallery-intro h1 {font-size:clamp(24px,6vw,28px)!important}
+}
+
+/* Keep white collection typography legible across the reflected highlights. */
+html.glb-live .gallery-intro::before {
+  content:"";position:absolute;inset:-24px -36px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 40% 50%,#000b 0%,#0006 45%,transparent 74%);
+}
+html.glb-live .gallery-intro h1 {text-shadow:0 2px 6px #000,0 0 20px #000}
+html:not(.glb-live) .hero-product {pointer-events:auto;cursor:zoom-out}
+
+/* The five apertures share a single baseline from phone to widescreen. */
+@media(max-width:679px){
+  html.glb-live .gallery-bay .bay-caption{font-size:clamp(10px,2.8vw,17px)!important}
+}
+html:not(.glb-live) .stage[data-state]{
+  background:linear-gradient(100deg,#08091299,#040409f0 95%),url('cleaved-rock-color.webp') center/cover!important;
+}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay[data-go]{
+  left:var(--slot);top:46%;width:16%;height:min(48vh,40vw);border:0;
+  background:linear-gradient(155deg,#050506 0%,#121216 28%,var(--spill) 85%,#242222 100%);
+  box-shadow:inset 3px 0 12px #000c,inset -3px 0 8px #0009;
+}
+.gallery-bay.galet{--slot:12%;--spill:#173526}
+.gallery-bay.rose{--slot:31%;--spill:#452532}
+.gallery-bay.iris{--slot:50%;--spill:#342642}
+.gallery-bay.grenat{--slot:69%;--spill:#451722}
+.gallery-bay.nacre{--slot:88%;--spill:#183a38}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay .bay-caption{
+  font:400 clamp(10px,2.6vw,23px)/1 Italiana,Georgia,serif;letter-spacing:0;text-transform:none
+}
+.stage[data-state="gallery"] .detail-panel{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.detail,.detail-panel{transition-duration:0s!important}}
+.stage[data-state="gallery"][data-detail-open] .detail{pointer-events:none}
+
+/* The collection is an uncaptioned display. The selected fragrance owns the title. */
+html .stage .gallery-bay .bay-caption{display:none!important}
+.stage[data-state="rose"]{--scent-ink:#f1a6bf}
+.stage[data-state="iris"]{--scent-ink:#c2a2ed}
+.stage[data-state="terre"]{--scent-ink:#d5af73}
+.stage[data-state="nacre"]{--scent-ink:#a5d9d4}
+.stage[data-state="galet"]{--scent-ink:#a3cbb3}
+.gallery-intro h1 em{color:#edb2c5}
+#productName em{color:var(--scent-ink);font-style:italic}
+.gallery-bay.terre{--slot:69%;--spill:#524027}
+@media(max-width:679px) and (orientation:portrait){
+ html.glb-live .stage[data-detail-open] .detail-panel, html:not(.glb-live) .stage[data-detail-open] .detail-panel{
+  box-sizing:border-box;left:0!important;top:65%!important;bottom:0!important;right:0!important;
+  max-width:none!important;width:100%!important;transform:none!important;background:#09080b;
+  padding:clamp(13px,2.6svh,28px) 6vw 0;text-align:left;pointer-events:none;
+ }
+ .stage[data-detail-open] .detail-panel button{pointer-events:auto}
+ html .stage[data-detail-open] #productName{margin:0 0 8px}
+ html .stage[data-detail-open] .detail-panel .scent-desc{text-align:left;margin:0 0 12px}
+ html.glb-live .stage[data-state="gallery"] .gallery-intro h1{font-size:clamp(28px,8vw,41px)!important}
+ html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay[data-go]{
+  left:var(--phone-x);top:var(--phone-y);width:24%;height:26%;
+ }
+ .gallery-bay.terre{--phone-x:34%;--phone-y:30%}
+ .gallery-bay.rose{--phone-x:66%;--phone-y:30%}
+ .gallery-bay:is(.galet,.iris,.nacre){--fixture:transparent}
+ .gallery-bay.galet{--phone-x:18%;--phone-y:59%}
+ .gallery-bay.iris{--phone-x:50%;--phone-y:59%}
+ .gallery-bay.nacre{--phone-x:82%;--phone-y:59%}
+}
+
+@media(max-width:679px) and (orientation:portrait){
+ body:has(.stage[data-detail-open]) .nav-center{top:14px}
+}
+@media(max-width:679px) and (orientation:portrait){
+ html.glb-live .stage[data-detail-open] .detail-panel,
+ html:not(.glb-live) .stage[data-detail-open] .detail-panel{
+  background:linear-gradient(to bottom,rgba(9,8,11,.21),#09080bdb 18%,#09080bf8 56%,#09080b);
+ }
+ .stage[data-detail-open] .detail-panel::before{
+  content:"";position:absolute;left:0;right:0;bottom:100%;height:8svh;
+  background:linear-gradient(transparent,rgba(9,8,11,.21));pointer-events:none;
+ }
+}
+html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay[data-go]{
+ background:
+ radial-gradient(ellipse 8% 1.6% at 50% 4%,var(--fixture,#f5ede5) 20%,transparent 95%),
+ conic-gradient(from 150deg at 50% 4%,transparent 0deg,#eaded316 15deg,#fff6ec30 30deg,#eaded316 45deg,transparent 60deg),
+ radial-gradient(ellipse 66% 82% at 51% 85%,transparent 28%,#0303068a 68%,#030306f5 100%),
+ linear-gradient(175deg,#08080ca8,#0b0a10bd 50%,color-mix(in srgb,var(--spill) 85%,var(--scent-ink,var(--spill)))),url('cleaved-rock-color.webp') center/cover;
+}
+
+.nav .logo i{font:italic 1.3em Georgia,serif;letter-spacing:.01em;text-transform:none}
+.nav #bagBtn{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;color:#f4eee5}
+
+@media(max-width:679px) and (orientation:portrait){
+ html:not(.glb-live) .stage:is([data-state="galet"],[data-state="nacre"]) .hero-product img{scale:.9}
+}
+
+#homeBtn{touch-action:manipulation;user-select:none}
+#lightDesk{position:fixed;z-index:49;top:76px;left:clamp(12px,4.5vw,76px);width:min(295px,calc(100vw - 24px));max-height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:15px 18px;color:#f5efe7;background:rgba(17,16,19,.96);border:1px solid #504743;border-radius:12px;box-shadow:0 12px 38px #0008;font:14px/1.4 system-ui,sans-serif}
+#lightDesk[hidden],.glb-live .desk-status{display:none}
+#lightDesk .desk-head,#lightDesk label{display:flex;align-items:center;justify-content:space-between}
+#lightTitle{margin:0;font:26px Georgia,serif}
+#lightDesk button{cursor:pointer;background:transparent;color:inherit;border:0}
+#deskClose{font:24px/1 system-ui;width:40px;height:40px}
+#lightDesk details{border-bottom:1px solid #ffffff27}
+#lightDesk summary{padding:12px 0;cursor:pointer}
+#lightDesk label{font-size:12px;color:#d7cdc2;margin:4px 0}
+#lightDesk output{font-variant-numeric:tabular-nums}
+#lightDesk input{width:100%;height:28px;accent-color:#d9bca4;margin:0 0 8px}
+#deskReset{margin-top:10px;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:679px){#lightDesk{top:auto;bottom:max(10px,env(safe-area-inset-bottom));left:12px;max-height:48dvh}}
+#deskSave{margin:10px 15px 0 0;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+#presetStatus{display:block;font-size:12px;color:#d7cdc2}
+@media(min-width:900px) and (hover:hover) and (pointer:fine){
+ .nav #homeBtn{font:400 clamp(37.5px,3.975vw,66px)/1 Italiana,Georgia,serif;letter-spacing:.045em;transform:rotate(-4deg);transform-origin:left center}
+ .nav #homeBtn i{font:italic 1em Italiana,Georgia,serif;letter-spacing:-.025em}
+}
