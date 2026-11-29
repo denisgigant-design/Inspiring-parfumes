@@ -548,3 +548,5 @@ html:not(.glb-live) .stage[data-state="gallery"] .gallery-bay[data-go]{
  .nav #homeBtn{font:400 clamp(37.5px,3.975vw,66px)/1 Italiana,Georgia,serif;letter-spacing:.045em;transform:rotate(-4deg);transform-origin:left center}
  .nav #homeBtn i{font:italic 1em Italiana,Georgia,serif;letter-spacing:-.025em}
 }
+
+@media(max-width:679px) and (orientation:portrait){.gallery-bay.galet{--phone-x:34%;--phone-y:30%}.gallery-bay.rose{--phone-x:66%;--phone-y:30%}.gallery-bay.iris{--phone-x:18%;--phone-y:59%}.gallery-bay.terre{--phone-x:50%;--phone-y:59%}}

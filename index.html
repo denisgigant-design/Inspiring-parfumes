@@ -106,7 +106,7 @@
   }
 }
 </style>
-<link rel="stylesheet" href="campaign.css?v=spirits-preset-2">
+<link rel="stylesheet" href="campaign.css?v=inspired-v2">
 </head>
 <body>
 <div class="intro-loader" id="loader" aria-hidden="true"><div class="loader-mark">INSPIRED PARFUMS</div><div class="load-rule"></div></div>
@@ -150,7 +150,7 @@
   <button class="gallery-bay galet" data-go="galet" aria-label="Discover Black Afgano perfume"><span class="image-plinth" aria-hidden="true"></span><img src="galet.png" alt="Black Afgano green-tinted rectangular perfume bottle"><span class="bay-caption">Black Afgano</span></button>
   <button class="gallery-bay iris" data-go="iris" aria-label="Discover Layton perfume"><img src="iris.png" alt="Layton perfume bottle"><span class="bay-caption">Layton</span></button>
   <button class="gallery-bay terre" data-go="terre" aria-label="Discover Imagination perfume"><img src="terre.png" alt="Imagination perfume bottle"><span class="bay-caption">Imagination</span></button>
-  <button class="gallery-bay nacre" data-go="nacre" aria-label="Discover Discovery Set perfume"><img src="nacre.png" alt="Discovery Set perfume bottle"><span class="bay-caption">Discovery Set</span></button>
+  <button class="gallery-bay nacre" data-go="nacre" aria-label="Discover Discovery Set"><img src="nacre.png" alt="Four Discovery Set miniature glass vials"><span class="bay-caption">Discovery Set</span></button>
  </div>
  <div class="gallery-intro"><h1>The <em>spirits</em> collection.</h1></div>
  <div class="detail" id="detail" inert aria-live="polite">
@@ -183,7 +183,7 @@ const DATA = {
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const phoneLayout=matchMedia('(max-width:679px) and (orientation:portrait)');
 function collectionOrder(){
- return phoneLayout.matches?['terre','rose','galet','iris','nacre']:Object.keys(DATA);
+ return phoneLayout.matches?['galet','rose','iris','terre','nacre']:Object.keys(DATA);
 }
 function syncCollectionOrder(){
  const order=collectionOrder();
@@ -209,7 +209,7 @@ function renderBag(){
  $('#bagTotal').textContent='€'+subtotal;
  $('#bagList').innerHTML=count ? keys.filter(key=>bag[key]).map(key=>{
   const d=DATA[key];
-  return `<div class="bag-line"><img src="${d.img}" alt=""><div><h3>${d.name}</h3><p>100 ml · €${d.price} · Qty ${bag[key]}</p><button data-remove="${key}">REMOVE ONE</button></div></div>`;
+  return `<div class="bag-line"><img src="${d.img}" alt=""><div><h3>${d.name}</h3><p>${key==='nacre'?'4 miniature sprays':'100 ml'} · €${d.price} · Qty ${bag[key]}</p><button data-remove="${key}">REMOVE ONE</button></div></div>`;
  }).join(''):'<p class="bag-empty">Your bag is empty.</p>';
  $$('[data-remove]').forEach(btn=>btn.onclick=()=>{bag[btn.dataset.remove]=Math.max(0,bag[btn.dataset.remove]-1);saveBag();renderBag()});
 }
@@ -359,6 +359,6 @@ setTimeout(()=>$('#loader').classList.add('out'),8000);
 })();
 </script>
 
-<script type="module" src="showroom-webgl.js?v=light-desk-1"></script>
+<script type="module" src="showroom-webgl.js?v=inspired-v2"></script>
 </body>
 </html>

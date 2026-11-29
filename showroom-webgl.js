@@ -17,11 +17,11 @@ const lighting={aim:0,shelf:100,selection:100,key:100,distance:100};
 const whiteShelfGain = .75;
 const colourBounceGain = 1.15;
 const BAY = {width:2.40, height:5.80, columns:5, step:2.96};
-const entries = [{"key": "galet", "file": "galet.glb", "height": 2.8, "tone": "#e79b19", "glass": "#ffffff", "absorption": "#e79b19", "liquid": "#e79b19", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}, {"key": "rose", "file": "rose.glb", "height": 2.8, "tone": "#ff7808", "glass": "#ffffff", "absorption": "#ff7808", "liquid": "#ff7808", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}, {"key": "iris", "file": "iris.glb", "height": 2.8, "tone": "#e8e4bc", "glass": "#ffffff", "absorption": "#e8e4bc", "liquid": "#e8e4bc", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}, {"key": "terre", "file": "terre.glb", "height": 2.8, "tone": "#efedda", "glass": "#ffffff", "absorption": "#efedda", "liquid": "#efedda", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}, {"key": "nacre", "file": "nacre.glb", "height": 2.8, "tone": "#e8e4bc", "glass": "#ffffff", "absorption": "#e8e4bc", "liquid": "#e8e4bc", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}];
+const entries = [{"key": "galet", "file": "galet.glb", "height": 2.8, "tone": "#bd6508", "glass": "#ffffff", "absorption": "#bd6508", "liquid": "#bd6508", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}, {"key": "rose", "file": "rose.glb", "height": 2.8, "tone": "#f56b08", "glass": "#ffffff", "absorption": "#f56b08", "liquid": "#f56b08", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}, {"key": "iris", "file": "iris.glb", "height": 2.8, "tone": "#e8e4bc", "glass": "#ffffff", "absorption": "#e8e4bc", "liquid": "#e8e4bc", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}, {"key": "terre", "file": "terre.glb", "height": 2.8, "tone": "#efedda", "glass": "#ffffff", "absorption": "#efedda", "liquid": "#efedda", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}, {"key": "nacre", "file": "nacre.glb", "height": 2.05, "tone": "#e8e4bc", "glass": "#ffffff", "absorption": "#e8e4bc", "liquid": "#e8e4bc", "distance": 1.2, "thickness": 0.025, "rest": 0, "shape": [0.8, 0.65, 2]}];
 const products = entries.map(d=>({...d,z:.52}));
 const phoneLayout=matchMedia('(max-width:679px) and (orientation:portrait)');
 let stacked=phoneLayout.matches;
-const phoneSlots={terre:[-.5,1],rose:[.5,1],galet:[-1,0],iris:[0,0],nacre:[1,0]};
+const phoneSlots={galet:[-.5,1],rose:[.5,1],iris:[-1,0],terre:[0,0],nacre:[1,0]};
 function placeProducts(){
   products.forEach((p,index)=>{
     const [column,row]=stacked?phoneSlots[p.key]:[index-2,0];
@@ -380,7 +380,8 @@ async function loadBottle(product, loader) {
     const material = mesh.material;
     if (/eau de parfum/i.test(material.name)) {
       // The authored mesh defines the fill level and footprint. Its optical volume is evaluated in the glass pass.
-      mesh.visible = false;
+      mesh.visible = true;
+      material.color.set(product.liquid); material.roughness=.24; material.emissive=new Color(product.liquid); material.emissiveIntensity=.20;
     } else if (/clear.*cap crystal/i.test(material.name)) {
       material.color.set(product.key === 'bleu' ? '#eff7ff' : '#fff8e8');
       material.attenuationColor = new Color(product.key === 'bleu' ? '#e2f0ff' : '#fff0d5');
@@ -394,7 +395,7 @@ async function loadBottle(product, loader) {
       material.color.set(product.glass).lerp(new Color('#ffffff'),.54);
       material.attenuationColor = new Color(product.absorption);
       material.attenuationDistance = product.distance*1.7;
-      material.transmission = .986;
+      material.transmission = .91;
       material.thickness = product.thickness*1.45;
       material.ior = 1.512;
       material.roughness = .12;
@@ -402,7 +403,7 @@ async function loadBottle(product, loader) {
       material.clearcoatRoughness = .025;
       material.envMapIntensity = 1.65;
       material.side = DoubleSide;
-      if (!liquidBounds.isEmpty()){
+      if (!liquidBounds.isEmpty() && false){
         const cavity=liquidBounds.clone();
         cavity.max.y=new Box3().setFromObject(mesh).max.y;
         // Heights enclosing 95% of each flacon, integrated from 160 horizontal body sections.
